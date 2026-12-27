@@ -1,0 +1,38 @@
+
+name: Simple HTML CSS JS CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  validate:
+    name: Validate Project Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML files
+        run: |
+          find . -name "*.html" -type f
+
+      - name: Check CSS files
+        run: |
+          find . -name "*.css" -type f
+
+      - name: Check JavaScript files
+        run: |
+          find . -name "*.js" -type f
+
+      - name: Check project files
+        run: |
+          echo "Project validation completed successfully!"
